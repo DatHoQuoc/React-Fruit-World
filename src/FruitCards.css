@@ -1,0 +1,264 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap');
+
+:root {
+  --bordeaux: #4A0010;
+  --gold: #D4AF37;
+  --cream: #FDFCFB;
+  --text: #2D3436;
+}
+
+body {
+  background-color: var(--cream);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: var(--text);
+  margin: 0;
+}
+
+/* HEADER STYLE */
+.header {
+  text-align: center;
+  padding: 80px 20px 40px;
+}
+
+.header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  color: var(--bordeaux);
+  margin: 10px 0;
+}
+
+.header .subtitle {
+  letter-spacing: 4px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--gold);
+}
+
+.divider {
+  width: 60px;
+  height: 3px;
+  background: var(--gold);
+  margin: 20px auto;
+}
+
+/* GRID CARDS */
+.grid-container {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.fruit-card {
+  background: white;
+  padding: 40px 20px;
+  border-radius: 24px;
+  width: 180px;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.03);
+  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+  border: 1px solid rgba(0,0,0,0.05);
+}
+
+.fruit-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(74, 0, 16, 0.1);
+  border-color: var(--gold);
+}
+
+.card-icon { font-size: 48px; display: block; margin-bottom: 15px; }
+
+.card-tagline { font-size: 0.75rem; color: #999; text-transform: uppercase; }
+
+/* OVERLAY & DETAIL MODAL */
+.detail-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(74, 0, 16, 0.4);
+  backdrop-filter: blur(15px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeIn 0.4s ease;
+}
+
+.detail-content {
+  background: white;
+  width: 100%;
+  max-width: 900px;
+  border-radius: 40px;
+  overflow: hidden;
+  position: relative;
+  animation: slideUp 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.detail-layout {
+  display: flex;
+  flex-direction: row; /* Split screen layout */
+}
+
+/* LEFT SIDE: VISUAL */
+.detail-visual {
+  flex: 1;
+  background: var(--bordeaux);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  min-height: 400px;
+}
+
+.massive-icon {
+  font-size: 180px;
+  z-index: 2;
+  animation: iconFloat 3s ease-in-out infinite;
+}
+
+.icon-halo {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+/* RIGHT SIDE: INFO */
+.detail-info {
+  flex: 1.2;
+  padding: 60px;
+}
+
+.origin-label {
+  color: var(--gold);
+  font-weight: 800;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+}
+
+.detail-info h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.8rem;
+  margin: 10px 0;
+  color: var(--bordeaux);
+}
+
+.description {
+  line-height: 1.8;
+  color: #555;
+  font-size: 1.05rem;
+}
+
+.feature-box {
+  background: #f9f9f9;
+  padding: 20px;
+  border-radius: 15px;
+  margin-top: 30px;
+  border-left: 4px solid var(--gold);
+}
+
+/* =========================
+   FOOTER
+   ========================= */
+.footer {
+  margin-top: 100px;
+  padding: 60px 20px;
+  border-top: 1px solid rgba(0,0,0,0.05);
+  text-align: center;
+}
+
+.footer h3 {
+  font-weight: 400;
+  font-size: 0.9rem;
+  color: var(--text-light);
+  letter-spacing: 2px;
+}
+
+/* NÚT ĐIỀU HƯỚNG (NAV BUTTONS) */
+.nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: white;
+  font-size: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 1001;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.nav-btn:hover {
+  background: white;
+  color: var(--bordeaux);
+  transform: translateY(-50%) scale(1.1);
+}
+
+.nav-btn.prev { left: 40px; }
+.nav-btn.next { right: 40px; }
+
+/* ANIMATION CHUYỂN ĐỔI NỘI DUNG */
+/* Khi thay đổi key, CSS animation 'slideUp' ở bước trước sẽ được kích hoạt lại */
+.detail-content {
+  /* Giữ nguyên style cũ, đảm bảo animation slideUp đã có */
+  will-change: transform, opacity;
+}
+
+
+/* ANIMATIONS */
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+@keyframes slideUp { 
+  from { opacity: 0; transform: translateY(100px) scale(0.9); } 
+  to { opacity: 1; transform: translateY(0) scale(1); } 
+}
+
+@keyframes iconFloat {
+  0%, 100% { transform: translateY(0) scale(1.1); }
+  50% { transform: translateY(-20px) scale(1.2) rotate(5deg); }
+}
+
+@keyframes pulse {
+  0% { transform: scale(0.8); opacity: 0.5; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+.close-btn {
+  position: absolute;
+  top: 30px; right: 30px;
+  background: none; border: none; font-size: 24px;
+  cursor: pointer; opacity: 0.5; z-index: 10;
+}
+
+/* Responsive */
+@media (max-width: 850px) {
+  .detail-layout { flex-direction: column; }
+  .massive-icon { font-size: 100px; }
+  .detail-info { padding: 30px; }
+}
+
+/* Responsive cho nút bấm trên Mobile */
+@media (max-width: 850px) {
+  .nav-btn {
+    width: 45px;
+    height: 45px;
+    font-size: 24px;
+    background: rgba(255, 255, 255, 0.8);
+    color: var(--bordeaux);
+  }
+  .nav-btn.prev { left: 10px; }
+  .nav-btn.next { right: 10px; }
+}
